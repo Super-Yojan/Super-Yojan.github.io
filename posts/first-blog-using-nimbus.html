@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Blog Using Nimbus — Yojan Gautam</title>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    @font-face {
+      font-family: "OpenMono";
+      src: url("../fonts/OpenMono-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-stretch: 100%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OpenMono";
+      src: url("../fonts/OpenMono-Italic.woff2") format("woff2");
+      font-weight: 400;
+      font-stretch: 100%;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OpenMono";
+      src: url("../fonts/OpenMono-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-stretch: 100%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OpenMono";
+      src: url("../fonts/OpenMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-stretch: 100%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OpenMono";
+      src: url("../fonts/OpenMono-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-stretch: 100%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --base-text: 13.5px;
+    }
+
+    .heading-1 { font-size: var(--base-text); line-height: 1.4; font-weight: 700; }
+    .heading-2 { font-size: var(--base-text); line-height: 1.4; font-weight: 500; }
+    .heading-3 { font-size: var(--base-text); line-height: 1.4; font-weight: 400; color: #525252; }
+    .heading-4 { font-size: var(--base-text); line-height: 1.4; font-weight: 400; color: #737373; }
+
+    /* Minimalist editorial syntax highlighting */
+    .tok-kw   { color: #9f3a47; font-weight: 500; }
+    .tok-fn   { color: #2b5b84; }
+    .tok-type { color: #3d6b66; }
+    .tok-str  { color: #3f7a5a; }
+    .tok-num  { color: #8c5a2b; }
+    .tok-com  { color: #8a8f98; font-style: italic; }
+    .tok-op   { color: #64748b; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "OpenMono", monospace;
+      --font-mono: "OpenMono", monospace;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-white text-neutral-900 antialiased selection:bg-neutral-200">
+  <article class="relative mx-auto max-w-[1440px] px-6 py-10 lg:px-8 lg:py-12">
+    <svg id="sidenote-lines" class="pointer-events-none hidden lg:block absolute inset-0 w-full h-full overflow-visible" aria-hidden="true"></svg>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-10">
+      <header class="lg:col-start-3 lg:col-span-3">
+        <a href="../index.html" class="text-sm text-neutral-800 hover:underline underline-offset-4">
+          Yojan Gautam
+        </a>
+      </header>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-10">
+      <div class="lg:col-start-3 lg:col-span-3 flex items-baseline justify-between gap-4">
+        <h1 class="heading-1 tracking-tight text-neutral-950">
+          First Blog Using Nimbus
+        </h1>
+        <time datetime="2026-12-10" class="shrink-0 text-xs text-neutral-500">
+          Dec 10, 2026
+        </time>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        Hello everyone I am building a simple note taking/ blogging tool called nimbus. The idea for this is if you want to learn something you don't just want to memorize, or jot down information. Ideall way to learn is to try to teach it to someone else.
+      </p>
+
+
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        I want to build this platform to be just that. You write notes as if you are talking to someone, and explaining the concept to someone else.
+      </p>
+
+
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        Later we can add an AI agent that will be a student, and you goal is to teach the AI agent, that way the Agent will ask you question that it doesn't understand, and you will
+      </p>
+
+
+    </div>
+
+    <figure class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-10 items-end">
+      <div class="lg:col-start-3 lg:col-span-3 lg:row-start-1">
+        <img src="../images/NimbusFirstPost.png" alt="NimbusFirstPost" class="w-full h-auto">
+      </div>
+      <figcaption class="mt-3 lg:mt-0 lg:col-start-2 lg:col-span-1 lg:row-start-1 text-center lg:text-right text-[11px] italic leading-relaxed text-neutral-600 lg:pb-1">
+        NimbusFirstPost
+      </figcaption>
+    </figure>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        et a deeper understanding of the concepts.
+      </p>
+
+
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-6">
+      <div class="lg:col-start-3 lg:col-span-3 rounded-lg border border-neutral-300 bg-white overflow-hidden">
+        <div class="flex items-center justify-between border-b border-neutral-200 bg-neutral-100/70 px-3.5 py-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] text-neutral-600"><i class="devicon-rust-original text-[13px] leading-none" aria-hidden="true"></i><span>Rust</span></span>
+          <button type="button" onclick="copyCode(this)" aria-label="Copy code" class="relative inline-flex items-center text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer">
+            <span data-copy-tip class="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-neutral-900 px-1.5 py-0.5 text-[10px] text-white opacity-0 transition-opacity duration-150">Copied</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+          </button>
+        </div>
+        <pre class="overflow-x-auto p-4 text-[12px] leading-[1.7] text-neutral-800"><code><span class="tok-kw">use</span> pillow;
+
+
+<span class="tok-com">// Idk what I am writing.</span></code></pre>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800 indent-4">
+        I am testing <span data-note-id="n1" data-note-side="right" role="button" tabindex="0" onclick="toggleNote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNote(this)}" class="text-[#a64b55] underline decoration-[#d8a3a8] underline-offset-4 cursor-pointer lg:cursor-default">side notes</span><span data-mobile-note class="hidden lg:hidden my-2 block indent-0 border-l-2 border-[#d8a3a8] pl-3 text-[11px] leading-relaxed text-neutral-500">hello</span>
+      </p>
+
+      <aside data-margin="right" class="relative hidden lg:block lg:col-start-6 lg:col-span-1 lg:row-start-1 self-stretch text-[11px] leading-relaxed text-neutral-500">
+        <p data-note-for="n1">hello</p>
+      </aside>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        Testing if latex works? <span class="math-inline">$\text{inline}^{hello}$</span>
+      </p>
+
+
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-8">
+      <div class="lg:col-start-3 lg:col-span-3 overflow-x-auto rounded-lg border border-neutral-300 bg-white">
+        <table class="w-full border-collapse text-[12px] leading-relaxed">
+          <thead class="bg-neutral-100/80">
+            <tr>
+            <th class="px-3.5 py-2.5 font-semibold text-neutral-900 border-b border-neutral-300 text-left">tables</th>
+            <th class="px-3.5 py-2.5 font-semibold text-neutral-900 border-b border-neutral-300 text-left">hello</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr class="even:bg-neutral-50/70 hover:bg-neutral-100/50 transition-colors">
+            <td class="px-3.5 py-2 text-neutral-800 border-b border-neutral-200/80 text-left">I am testing</td>
+            <td class="px-3.5 py-2 text-neutral-800 border-b border-neutral-200/80 text-left">this is a teset</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-8">
+      <div class="math-block lg:col-start-3 lg:col-span-3 overflow-x-auto py-3 text-center text-[14px] text-neutral-900">
+        $$\sum_{\text{hello}}^{hi}$$
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 mb-14 items-start">
+      <p data-note-host class="lg:col-start-3 lg:col-span-3 lg:row-start-1 text-[13.5px] leading-[1.7] text-neutral-800">
+        [[second Note]]
+      </p>
+
+
+    </div>
+
+    <nav class="grid grid-cols-1 lg:grid-cols-7 lg:gap-x-8 pt-2">
+      <div class="lg:col-start-3 lg:col-span-3 flex items-center justify-between text-xs text-neutral-700">
+        <a href="../index.html" class="underline underline-offset-4 hover:text-neutral-950">
+          ← All posts
+        </a>
+        
+      </div>
+    </nav>
+
+  </article>
+
+  <script>
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function showCopyTip(button) {
+      const tip = button.querySelector('[data-copy-tip]');
+      if (!tip) return;
+      clearTimeout(button._copyTimer);
+      tip.classList.remove('opacity-0');
+      tip.classList.add('opacity-100');
+      button.classList.add('text-neutral-950');
+      button._copyTimer = setTimeout(() => {
+        tip.classList.remove('opacity-100');
+        tip.classList.add('opacity-0');
+        button.classList.remove('text-neutral-950');
+      }, 1400);
+    }
+
+    function copyCode(button) {
+      const pre = button.closest('div').nextElementSibling;
+      const code = (pre.querySelector('code') || pre).textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(
+          () => showCopyTip(button),
+          () => {
+            fallbackCopy(code);
+            showCopyTip(button);
+          }
+        );
+      } else {
+        fallbackCopy(code);
+        showCopyTip(button);
+      }
+    }
+
+    function toggleNote(el) {
+      if (window.innerWidth >= 1024) return;
+      const note = el.nextElementSibling;
+      if (note && note.hasAttribute('data-mobile-note')) {
+        note.classList.toggle('hidden');
+      }
+    }
+
+    function layoutSidenotes() {
+      const svg = document.getElementById('sidenote-lines');
+      const article = svg && svg.parentElement;
+      if (!svg || !article) return;
+
+      svg.innerHTML = '';
+      if (window.innerWidth < 1024) return;
+
+      const articleRect = article.getBoundingClientRect();
+      const ns = 'http://www.w3.org/2000/svg';
+
+      // Track lowest bottom per <aside> to prevent overlapping notes
+      const lastBottom = new WeakMap();
+
+      document.querySelectorAll('[data-note-id]').forEach((anchor) => {
+        const id = anchor.getAttribute('data-note-id');
+        const side = anchor.getAttribute('data-note-side');
+        const note = document.querySelector(`[data-note-for="${id}"]`);
+        if (!note) return;
+
+        const aside = note.parentElement;
+        const host = anchor.closest('[data-note-host]');
+        if (!aside || !host) return;
+
+        const rects = anchor.getClientRects();
+        const anchorRect = rects.length ? rects[0] : anchor.getBoundingClientRect();
+        const asideRect = aside.getBoundingClientRect();
+        const hostRect = host.getBoundingClientRect();
+
+        // Align the first line of the note with the highlighted word's line
+        let desiredTop = anchorRect.top - asideRect.top + 1;
+        const minTop = lastBottom.get(aside) ?? 0;
+        if (desiredTop < minTop) desiredTop = minTop;
+
+        note.style.position = 'absolute';
+        note.style.left = '0';
+        note.style.right = '0';
+        note.style.top = `${desiredTop}px`;
+
+        const noteRect = note.getBoundingClientRect();
+        lastBottom.set(aside, desiredTop + noteRect.height + 12);
+
+        // Ensure aside has enough height if the note extends below the host block
+        const neededHeight = desiredTop + noteRect.height;
+        if (neededHeight > aside.offsetHeight) {
+          aside.style.minHeight = `${neededHeight}px`;
+        }
+
+        const y1 = anchorRect.top - articleRect.top + anchorRect.height * 0.55;
+        const y2 = noteRect.top - articleRect.top + 8;
+
+        let x1, x2;
+        if (side === 'right') {
+          x1 = hostRect.right - articleRect.left + 10;
+          x2 = noteRect.left - articleRect.left - 10;
+        } else {
+          x1 = hostRect.left - articleRect.left - 10;
+          x2 = noteRect.right - articleRect.left + 10;
+        }
+
+        if (Math.abs(x2 - x1) < 8) return;
+
+        const path = document.createElementNS(ns, 'path');
+        const d =
+          Math.abs(y2 - y1) < 2
+            ? `M ${x1} ${y1} L ${x2} ${y1}`
+            : `M ${x1} ${y1} L ${(x1 + x2) / 2} ${y1} L ${(x1 + x2) / 2} ${y2} L ${x2} ${y2}`;
+
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#d8a3a8');
+        path.setAttribute('stroke-width', '1');
+        svg.appendChild(path);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', `${x2}`);
+        dot.setAttribute('cy', `${Math.abs(y2 - y1) < 2 ? y1 : y2}`);
+        dot.setAttribute('r', '2');
+        dot.setAttribute('fill', '#d8a3a8');
+        svg.appendChild(dot);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', layoutSidenotes);
+    window.addEventListener('load', layoutSidenotes);
+    window.addEventListener('resize', layoutSidenotes);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutSidenotes);
+    }
+  </script>
+
+</body>
+
+</html>
